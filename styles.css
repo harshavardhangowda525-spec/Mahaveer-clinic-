@@ -308,3 +308,6 @@ address{font-style:normal;font-size:1.05rem;margin-bottom:26px}
 }
 .js .kicker.load,.js .hero-foot.load,.js .plate.load{transform:translateY(26px)}
 .js.ready .kicker.load,.js.ready .hero-foot.load,.js.ready .plate.load{transform:none}
+.row-x{grid-column:4}
+.band::after{content:"\201C";position:absolute;right:4vw;top:-.12em;font-family:var(--serif);font-size:clamp(16rem,38vw,40rem);line-height:1;color:rgba(244,239,230,.06);pointer-events:none}
+@media (max-width:760px){.row-x{grid-column:3}}
