@@ -25,6 +25,8 @@ export const clinic = {
     state: "Karnataka",
     pin: "560010",
   },
+  /** From the clinic's Google Maps listing. */
+  geo: { latitude: 12.9844756, longitude: 77.5600898 },
   rating: { value: 4.9, count: 117 },
 } as const;
 
@@ -37,8 +39,8 @@ export const whatsappHref = (text = "Hello Mahaveer Dental Clinic, I would like 
 const mapsQuery = encodeURIComponent(`${clinic.name}, ${fullAddress}`);
 export const mapsEmbed = `https://www.google.com/maps?q=${mapsQuery}&z=16&output=embed`;
 export const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
-/** Replace with the clinic's own "g.page" review link once available. */
-export const googleReviews = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+/** The clinic's own Google listing, where all reviews are shown. */
+export const googleReviews = "https://www.google.com/maps?cid=9148031635354401639";
 
 /** Minutes from midnight, India time. Index 0 is Sunday. */
 const weekday = [

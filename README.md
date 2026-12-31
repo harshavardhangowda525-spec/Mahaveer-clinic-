@@ -29,7 +29,6 @@ Until `NEXT_PUBLIC_SITE_LIVE` is `true`, the site is a preview. Search engines a
 - [ ] Doctors: add photos and qualifications in `src/content/people.ts`.
 - [ ] Photos: replace the stock images (below).
 - [ ] Address, phone, WhatsApp, hours, Sunday closing, rating and review count: check `src/content/site.ts`.
-- [ ] Reviews button: replace `googleReviews` in `src/content/site.ts` with the clinic's own Google review link.
 - [ ] General claims in `src/components/principles.tsx` and `src/components/why-choose.tsx`: confirm each is true.
 
 ## Replace a photo

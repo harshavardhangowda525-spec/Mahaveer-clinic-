@@ -1,4 +1,4 @@
-import { clinic, siteUrl, whatsappHref } from "@/content/site";
+import { clinic, googleReviews, siteUrl, whatsappHref } from "@/content/site";
 import { treatments } from "@/content/treatments";
 
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -22,6 +22,8 @@ export const clinicJsonLd = {
     postalCode: clinic.address.pin,
     addressCountry: "IN",
   },
+  geo: { "@type": "GeoCoordinates", ...clinic.geo },
+  hasMap: googleReviews,
   areaServed: ["Rajajinagar", "Bengaluru"],
   openingHoursSpecification: [["10:00", "14:00"], ["16:00", "20:00"]].map(([opens, closes]) => ({
     "@type": "OpeningHoursSpecification", dayOfWeek: days, opens, closes,
