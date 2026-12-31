@@ -2,24 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  // Every page is static. `out/` is served by Cloudflare as plain files.
+  output: "export",
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // scripts/build-images.mjs makes one WebP per photo for each of these widths.
+    deviceSizes: [480, 828, 1280, 2000],
+    imageSizes: [],
+  },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
   },
 };
 

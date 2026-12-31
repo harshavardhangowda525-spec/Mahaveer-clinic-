@@ -9,15 +9,21 @@ npm install
 npm run dev
 ```
 
-`npm run build` makes the production version. `npm run lint` and `npm run typecheck` check the code.
+`npm run build` makes the production version in `out/`, and `npm run preview` serves it. `npm run lint` and `npm run typecheck` check the code.
 
 ## Deploy
 
-Import the repository in Vercel and keep the default settings. Environment variables:
+The site is hosted on Cloudflare Workers as static files (`wrangler.jsonc`). Sign in once with `npx wrangler login`, then:
+
+```bash
+npm run deploy
+```
+
+Settings are read when the site is built, so set them before that command:
 
 | Name | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | The final address, for example `https://example.com`. Used for canonical links, the sitemap and share images. |
+| `NEXT_PUBLIC_SITE_URL` | The final address, for example `https://example.com`. Defaults to the workers.dev address in `src/content/site.ts`. |
 | `NEXT_PUBLIC_SITE_LIVE` | Leave unset for previews. Set to `true` at launch. |
 
 Until `NEXT_PUBLIC_SITE_LIVE` is `true`, the site is a preview. Search engines are told not to index it, and it shows every treatment and review for the clinic to check. The live site shows **only confirmed treatments and approved reviews**, and the build stops if no treatment is confirmed.

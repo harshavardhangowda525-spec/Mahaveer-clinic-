@@ -5,10 +5,9 @@
  *  reviews are shown so the clinic can check them. See README. */
 export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+/** Change this, or set NEXT_PUBLIC_SITE_URL, when the clinic has its own domain. */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mahaveer-dental.infinitywebandapps.workers.dev"
 ).replace(/\/$/, "");
 
 export const clinic = {
